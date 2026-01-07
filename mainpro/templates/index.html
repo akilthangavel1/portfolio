@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI, Blockchain, Quant Architecture | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0a0c10;
+      --muted: #4a5568;
+      --line: #e6e9f0;
+      --blue-600: #0b63f6;
+      --blue-700: #0a54d1;
+      --blue-800: #093fa7;
+      --shadow: 0 20px 60px rgba(10, 85, 209, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-padding-top: 110px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 80px 48px 0;
+    }
+
+    header.nav-shell {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      background: #ffffff;
+      border-bottom: 1px solid transparent;
+      background-image: linear-gradient(to bottom, rgba(11, 99, 246, 0.08) 0%, rgba(11, 99, 246, 0.02) 50%, transparent 100%);
+      background-size: 100% 1px;
+      background-repeat: no-repeat;
+      background-position: bottom;
+      transition: box-shadow 300ms ease, border-bottom-color 300ms ease;
+    }
+
+    header.nav-shell.scrolled {
+      box-shadow: 0 2px 12px rgba(10, 85, 209, 0.06);
+      border-bottom-color: rgba(11, 99, 246, 0.12);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 48px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      font-weight: 500;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.2px;
+      color: var(--text);
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 4px 0;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      transition: color 250ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue-600), var(--blue-800));
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: opacity 250ms ease, transform 250ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--blue-700);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .nav-link.active {
+      color: var(--blue-800);
+      font-weight: 600;
+    }
+
+    .nav-link.nav-cta {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(11, 99, 246, 0.2);
+      background: transparent;
+      color: var(--blue-800);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 250ms ease;
+    }
+
+    .nav-link.nav-cta::after {
+      display: none;
+    }
+
+    .nav-link.nav-cta:hover {
+      color: #ffffff;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+      box-shadow: 0 4px 16px rgba(11, 99, 246, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(11, 99, 246, 0.08);
+      color: var(--blue-800);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 36px;
+      padding: 40px;
+      margin-top: 0;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(11, 99, 246, 0.14);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(11, 99, 246, 0.12), transparent 48%),
+        radial-gradient(circle at 88% 10%, rgba(9, 63, 167, 0.10), transparent 45%),
+        radial-gradient(circle at 60% 78%, rgba(11, 99, 246, 0.08), transparent 42%),
+        #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -220px;
+      top: -220px;
+      width: 520px;
+      height: 520px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(11, 99, 246, 0.22), transparent 55%),
+        radial-gradient(circle at 70% 40%, rgba(9, 63, 167, 0.18), transparent 55%);
+      filter: blur(10px);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      left: -260px;
+      bottom: -260px;
+      width: 560px;
+      height: 560px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 40% 40%, rgba(11, 99, 246, 0.16), transparent 58%),
+        radial-gradient(circle at 65% 55%, rgba(9, 63, 167, 0.14), transparent 58%);
+      filter: blur(14px);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .hero>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-main {
+      min-width: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      margin: 12px 0 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 16px;
+    }
+
+    .hero__meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 18px 0 24px;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .hero-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid rgba(11, 99, 246, 0.14);
+      box-shadow: 0 10px 28px rgba(10, 85, 209, 0.12), 0 0 0 6px rgba(11, 99, 246, 0.06);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-identity .hero-avatar {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 0;
+    }
+
+    .hero-identity-name {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .hero-identity-role {
+      margin-top: 2px;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+      justify-items: end;
+      min-width: 0;
+    }
+
+
+    .hero-panel-card {
+      border: 1px solid rgba(11, 99, 246, 0.14);
+      border-radius: 18px;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(11, 99, 246, 0.12), transparent 45%),
+        radial-gradient(circle at 90% 20%, rgba(9, 63, 167, 0.10), transparent 45%),
+        rgba(255, 255, 255, 0.92);
+      box-shadow: 0 18px 50px rgba(10, 85, 209, 0.10);
+    }
+
+    .hero-panel-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .hero-panel-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+      box-shadow: 0 12px 32px rgba(11, 99, 246, 0.18);
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 48px rgba(11, 99, 246, 0.25);
+    }
+
+    .cta.secondary {
+      background: transparent;
+      color: var(--blue-800);
+      border: 1px solid rgba(11, 99, 246, 0.2);
+      box-shadow: none;
+    }
+
+    .cta.tertiary {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      box-shadow: none;
+      padding: 10px 12px;
+      font-weight: 600;
+    }
+
+    .cta.tertiary:hover {
+      color: var(--blue-800);
+      text-decoration: underline;
+      transform: none;
+    }
+
+    .cta.secondary:hover {
+      background: rgba(11, 99, 246, 0.08);
+      transform: translateY(-2px);
+    }
+
+    section {
+      margin-top: 80px;
+      scroll-margin-top: 110px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 24px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 15px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 280ms ease, transform 280ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .reveal.in-view {
+        transition: none;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: #fff;
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(11, 99, 246, 0.3);
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .list li {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .list li::before {
+      content: "•";
+      color: var(--blue-700);
+      font-weight: 700;
+    }
+
+    .use-cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .case {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(11, 99, 246, 0.06), rgba(11, 99, 246, 0.02));
+    }
+
+    .case strong {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--blue-800);
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+
+    .case h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .case p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .projects-layout {
+      display: grid;
+      grid-template-columns: minmax(360px, 1.35fr) minmax(260px, 0.65fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .project-feature {
+      border: 1px solid rgba(11, 99, 246, 0.16);
+      border-radius: 18px;
+      padding: 22px;
+      background: radial-gradient(circle at 15% 20%, rgba(11, 99, 246, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 10%, rgba(9, 63, 167, 0.12), transparent 30%),
+        #fff;
+      box-shadow: var(--shadow);
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .project-feature:hover {
+      transform: translateY(-4px);
+      border-color: rgba(11, 99, 246, 0.28);
+      box-shadow: 0 24px 70px rgba(10, 85, 209, 0.12);
+    }
+
+    .project-visual {
+      width: 100%;
+      height: 140px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 30%, rgba(11, 99, 246, 0.12), transparent 55%),
+        radial-gradient(circle at 75% 15%, rgba(9, 63, 167, 0.12), transparent 55%),
+        rgba(255, 255, 255, 0.92);
+    }
+
+    .project-visual.esper-mini {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 14px;
+    }
+
+    .project-visual.esper-mini .esper-mini-left {
+      position: relative;
+      width: 124px;
+      height: 100%;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .project-visual.esper-mini .esper-mini-right {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .project-visual.esper-mini .esper-mini-title {
+      min-height: 20px;
+      width: 100%;
+      max-width: 100%;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--blue-700);
+      font-size: 15px;
+      line-height: 1.25;
+      opacity: 1;
+      transition: opacity 260ms ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .project-visual.esper-mini .esper-mini-subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.2;
+      max-width: 36ch;
+    }
+
+    .project-visual.esper-mini .esper-mini-left .esper-mini-lava {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 108px;
+      height: 108px;
+      border-radius: 999px;
+      filter: blur(16px);
+      opacity: 0.85;
+      mix-blend-mode: multiply;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(11, 99, 246, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 70% 35%, rgba(9, 63, 167, 0.78) 0%, transparent 48%),
+        radial-gradient(circle at 50% 70%, rgba(11, 99, 246, 0.62) 0%, transparent 50%);
+      animation: esperMiniColorShift 14s linear infinite;
+    }
+
+    .project-visual.esper-mini .esper-mini-left .esper-mini-sphere {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      border: 1px solid rgba(11, 99, 246, 0.14);
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 16px 40px rgba(10, 85, 209, 0.14),
+        inset 0 0 28px rgba(255, 255, 255, 0.55),
+        inset 0 -18px 40px rgba(9, 63, 167, 0.06);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      animation: esperMiniFloat 6s ease-in-out infinite;
+    }
+
+    .project-visual.esper-mini .esper-mini-left .esper-mini-sphere::before {
+      content: '';
+      position: absolute;
+      top: 48%;
+      left: 46%;
+      transform: translate(-50%, -50%);
+      width: 7px;
+      height: 20px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 18px 0 0 rgba(255, 255, 255, 0.95);
+      animation: esperMiniBlink 4s infinite, esperMiniLook 9s infinite ease-in-out;
+    }
+
+    .project-visual.esper-mini .esper-mini-left .esper-mini-sphere::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      box-shadow: 0 0 46px rgba(11, 99, 246, 0.10);
+      animation: esperMiniGlowPulse 2.4s ease-in-out infinite;
+    }
+
+    .project-visual.esper-mini .esper-mini-wave {
+      width: 100%;
+      max-width: 360px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 2px;
+    }
+
+    .project-visual.esper-mini .esper-mini-wave span {
+      width: 3px;
+      height: 30%;
+      border-radius: 2px;
+      background: linear-gradient(to top, var(--blue-600), var(--blue-800));
+      animation: esperWavePulse 1s infinite ease-in-out;
+    }
+
+    .project-visual.esper-mini .esper-mini-wave span:nth-child(odd) {
+      animation-duration: 0.8s;
+    }
+
+    .project-visual.esper-mini .esper-mini-wave span:nth-child(even) {
+      animation-duration: 1.1s;
+    }
+
+    .project-visual.esper-mini .esper-mini-wave span:nth-child(3n) {
+      animation-delay: 0.2s;
+    }
+
+    .project-visual.esper-mini .esper-mini-wave span:nth-child(4n) {
+      animation-delay: 0.4s;
+    }
+
+    .project-visual.esper-mini .esper-mini-wave span:nth-child(5n) {
+      animation-delay: 0.1s;
+    }
+
+    @keyframes esperMiniFloat {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%);
+      }
+
+      50% {
+        transform: translate(-50%, calc(-50% - 6px));
+      }
+    }
+
+    @keyframes esperMiniColorShift {
+      0% {
+        filter: blur(16px) hue-rotate(0deg);
+      }
+
+      100% {
+        filter: blur(16px) hue-rotate(30deg);
+      }
+    }
+
+    @keyframes esperMiniGlowPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 46px rgba(11, 99, 246, 0.10);
+      }
+
+      50% {
+        box-shadow: 0 0 60px rgba(11, 99, 246, 0.18);
+      }
+    }
+
+    @keyframes esperMiniBlink {
+
+      0%,
+      95% {
+        height: 20px;
+      }
+
+      97% {
+        height: 3px;
+      }
+
+      100% {
+        height: 20px;
+      }
+    }
+
+    @keyframes esperMiniLook {
+
+      0%,
+      40% {
+        left: 46%;
+        box-shadow: 18px 0 0 rgba(255, 255, 255, 0.95);
+      }
+
+      45%,
+      55% {
+        left: 40%;
+        box-shadow: 18px 0 0 rgba(255, 255, 255, 0.95);
+      }
+
+      60%,
+      70% {
+        left: 52%;
+        box-shadow: 18px 0 0 rgba(255, 255, 255, 0.95);
+      }
+
+      75%,
+      100% {
+        left: 46%;
+        box-shadow: 18px 0 0 rgba(255, 255, 255, 0.95);
+      }
+    }
+
+    @keyframes esperWavePulse {
+
+      0%,
+      100% {
+        height: 20%;
+        opacity: 0.5;
+      }
+
+      50% {
+        height: 100%;
+        opacity: 1;
+      }
+    }
+
+    .project-feature h3 {
+      font-size: 20px;
+      margin: 10px 0 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .project-feature p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+      max-width: 62ch;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(11, 99, 246, 0.16);
+      background: rgba(11, 99, 246, 0.06);
+      color: var(--blue-800);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(11, 99, 246, 0.18);
+      background: #fff;
+      color: var(--blue-800);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+      transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease, border-color 200ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(11, 99, 246, 0.28);
+      box-shadow: 0 14px 38px rgba(11, 99, 246, 0.16);
+      background: rgba(11, 99, 246, 0.04);
+    }
+
+    .btn.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+      color: #fff;
+      box-shadow: 0 18px 44px rgba(11, 99, 246, 0.2);
+    }
+
+    .btn.primary:hover {
+      background: linear-gradient(135deg, var(--blue-700), var(--blue-800));
+      box-shadow: 0 22px 52px rgba(11, 99, 246, 0.24);
+    }
+
+    .project-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-mini {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: #fff;
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .project-mini:hover {
+      transform: translateY(-3px);
+      border-color: rgba(11, 99, 246, 0.26);
+      box-shadow: var(--shadow);
+    }
+
+    .project-mini strong {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--blue-800);
+      font-size: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .project-mini h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      letter-spacing: -0.1px;
+    }
+
+    .project-mini p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .project-mini a {
+      color: var(--blue-800);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .cert-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(11, 99, 246, 0.05), rgba(255, 255, 255, 1));
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(11, 99, 246, 0.26);
+      box-shadow: var(--shadow);
+    }
+
+    .cert-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .cert-card h3 {
+      font-size: 16px;
+      letter-spacing: -0.15px;
+      margin: 0;
+    }
+
+    .cert-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .cert-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(230, 233, 240, 0.9);
+    }
+
+    .cert-issuer {
+      display: grid;
+      gap: 2px;
+    }
+
+    .cert-issuer span {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .cert-issuer strong {
+      font-size: 13px;
+      letter-spacing: -0.05px;
+    }
+
+    .cert-strip-wrapper {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    }
+
+    .cert-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cert-strip::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .cert-strip::-webkit-scrollbar-thumb {
+      background: rgba(11, 99, 246, 0.18);
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .cert-pill {
+      flex: 0 0 auto;
+      min-width: 260px;
+      scroll-snap-align: start;
+      border: 1px solid rgba(11, 99, 246, 0.14);
+      border-radius: 16px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(11, 99, 246, 0.06), rgba(255, 255, 255, 1));
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .cert-pill:hover {
+      transform: translateY(-3px);
+      border-color: rgba(11, 99, 246, 0.26);
+      box-shadow: var(--shadow);
+    }
+
+    .cert-pill h3 {
+      font-size: 14px;
+      letter-spacing: -0.1px;
+      margin: 10px 0 6px;
+    }
+
+    .cert-pill p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    details.cert-details {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    details.cert-details>summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 16px;
+      font-weight: 800;
+      letter-spacing: -0.1px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.cert-details>summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .cert-details summary span {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1px;
+    }
+
+    .cert-expanded {
+      border-top: 1px solid rgba(230, 233, 240, 0.9);
+      padding: 14px 16px 16px;
+    }
+
+    .cert-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .cert-item {
+      border: 1px solid rgba(230, 233, 240, 0.95);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+      background: #fff;
+    }
+
+    .cert-item strong {
+      display: block;
+      font-size: 13px;
+      letter-spacing: -0.05px;
+      margin-bottom: 3px;
+    }
+
+    .cert-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .cert-item a {
+      align-self: center;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: #fff;
+    }
+
+    .step span {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .stack-wrapper {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+
+    .stack {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: max-content;
+      animation: scroll-left 25s linear infinite;
+    }
+
+    .stack:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll-left {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .stack-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      min-width: 120px;
+      padding: 0 32px;
+      border-radius: 999px;
+      border: none;
+      background: #f0f0f0;
+      color: rgba(10, 12, 16, 0.9);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .stack-pill img {
+      height: 22px;
+      width: auto;
+      max-width: 120px;
+      display: block;
+      opacity: 0.85;
+    }
+
+    .stack-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .stack-pill.fallback .stack-text {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+    }
+
+    .stack-pill.fallback img {
+      display: none !important;
+    }
+
+
+    .stack-group {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: #fff;
+    }
+
+    .stack-group h4 {
+      margin-bottom: 10px;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(11, 99, 246, 0.08);
+      color: var(--blue-800);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .contact {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      background: linear-gradient(145deg, rgba(11, 99, 246, 0.06), rgba(255, 255, 255, 0.9));
+      box-shadow: var(--shadow);
+    }
+
+    .contact-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .contact-header h2 {
+      font-size: 22px;
+      letter-spacing: -0.2px;
+    }
+
+    .contact-header p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 15px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .contact-meta {
+      border: 1px solid rgba(11, 99, 246, 0.14);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .contact-meta h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .contact-meta p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-meta .list {
+      margin-top: 14px;
+    }
+
+    form.contact-form {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fff;
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f8fafd;
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(11, 99, 246, 0.5);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(11, 99, 246, 0.12);
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .contact-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .cta-banner {
+      margin-top: 64px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(11, 99, 246, 0.10), rgba(9, 63, 167, 0.05));
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding: 28px 48px;
+      margin-left: -48px;
+      width: calc(100% + 96px);
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+      background: linear-gradient(145deg, rgba(11, 99, 246, 0.05), rgba(255, 255, 255, 0.98));
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-title {
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .footer-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 62ch;
+    }
+
+    .footer-right {
+      display: grid;
+      gap: 14px;
+      justify-items: end;
+    }
+
+    .social {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(11, 99, 246, 0.14);
+      background: rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(10, 12, 16, 0.82);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .social a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(11, 99, 246, 0.28);
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(10, 85, 209, 0.10);
+    }
+
+    .social svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .footer-bottom {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(230, 233, 240, 0.9);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-bottom a {
+      color: var(--muted);
+      font-weight: 600;
+      transition: color 180ms ease;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--blue-800);
+    }
+
+    @media (max-width: 840px) {
+      .cta-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px 24px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 20px;
+        width: 100%;
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .page {
+        padding-top: 100px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding: 22px 24px;
+        margin-left: -24px;
+        width: calc(100% + 48px);
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-right {
+        justify-items: start;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .projects-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 26px;
+        gap: 18px;
+      }
+
+      .hero-identity .hero-avatar {
+        width: 60px;
+        height: 60px;
+      }
+
+      .hero-panel {
+        justify-items: start;
+      }
+
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .project-meta {
+        justify-content: flex-start;
+      }
+
+      .project-actions {
+        justify-content: flex-start;
+      }
+
+      .cert-meta {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header class="nav-shell">
+      <div class="nav-inner">
+        <div class="brand">
+          <span>Akil — Applied Intelligence Architect</span>
+        </div>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link active" href="#hero">Home</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#expertise">Expertise</a>
+          <a class="nav-link" href="#cases">Use Cases</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#process">Process</a>
+          <a class="nav-link" href="#certificates">Certificates</a>
+          <a class="nav-link nav-cta" href="#contact">Engage</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div>
+        <div class="pill">AI • Blockchain • Quant Systems</div>
+        <h1>I build intelligent systems that compound value.</h1>
+        <p>I am a senior architect delivering AI automation, secure decentralized infrastructure, and algorithmic
+          trading engines. 5+ years shipping production-grade systems for funds, enterprises, and venture-backed
+          founders.</p>
+        <div class="hero__meta">
+          <span class="pill">Independent & accountable</span>
+          <span class="pill">Architecture to execution</span>
+          <span class="pill">Security & performance first</span>
+        </div>
+        <div class="hero__actions" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="cta" href="#contact">Work With Me</a>
+          <a class="cta secondary" href="#cases">View Use Cases</a>
+        </div>
+      </div>
+      <div class="card" style="background: linear-gradient(180deg, rgba(11,99,246,0.08), rgba(11,99,246,0.02));">
+        <h3>Precision-built for decision makers</h3>
+        <p>Every engagement is architected for resilience, observability, and measurable ROI. I design secure data
+          flows, deterministic execution paths, and rigorous deployment pipelines—so you get enterprise reliability with
+          individual ownership.</p>
+        <ul class="list">
+          <li>ML/LLM pipelines with governance and cost controls</li>
+          <li>On-chain systems with formalized security postures</li>
+          <li>Latency-aware trading stacks with live risk limits</li>
+        </ul>
+      </div>
+    </section>
+
+
+
+    <section id="about">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <p>I operate as a single-threaded owner across architecture, build, and optimization. My focus: intelligent
+          automation, cryptographically secure systems, and execution-grade trading infrastructure. The outcome is
+          strategic leverage with minimal overhead.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Systems Thinking</h3>
+          <p>I map constraints across data, compute, security, and capital efficiency, then design architectures that
+            stay robust under load and scrutiny.</p>
+        </div>
+        <div class="card">
+          <h3>Enterprise Rigor</h3>
+          <p>Audit-ready code paths, observability-first instrumentation, and deployment practices aligned with
+            regulated and high-stakes environments.</p>
+        </div>
+        <div class="card">
+          <h3>Outcome-Driven</h3>
+          <p>Every deliverable is tied to measurable outcomes: reduced operational drag, faster execution, safer capital
+            flows, and clearer governance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="section-header">
+        <h2>Core Expertise</h2>
+        <p>Deep, hands-on execution across AI systems, decentralized infrastructure, and automated trading. Each domain
+          is handled end-to-end—from architecture to deployment.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>AI Systems & Automation</h3>
+          <p>Custom LLM tooling, retrieval pipelines, reinforcement-learning loops, and deterministic guardrails to
+            reduce manual workflows and surface actionable insights.</p>
+          <ul class="list">
+            <li>LLM orchestration with policy enforcement</li>
+            <li>Vector + SQL hybrid retrieval, embeddings at scale</li>
+            <li>MLOps with CI/CD, feature stores, and monitoring</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Blockchain & Decentralized Infrastructure</h3>
+          <p>Secure smart contracts, multi-chain bridges, and enterprise-grade nodes with rigorous testing and on-chain
+            observability.</p>
+          <ul class="list">
+            <li>DeFi protocols, staking, and liquidity mechanisms</li>
+            <li>Zero-knowledge friendly designs and audits alignment</li>
+            <li>Key management, signing flows, and monitoring</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Algorithmic Trading & Quant Systems</h3>
+          <p>Low-latency execution stacks, market data engineering, and risk-managed automation spanning centralized and
+            decentralized venues.</p>
+          <ul class="list">
+            <li>Strategy research to live trading pipelines</li>
+            <li>Exchange connectivity, throttling, and failover</li>
+            <li>Risk controls, PnL telemetry, and post-trade analytics</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="cases">
+      <div class="section-header">
+        <h2>Selected Use Cases</h2>
+        <p>Representative scenarios demonstrating how I design, build, and optimize systems that hold up under
+          production realities.</p>
+      </div>
+      <div class="use-cases">
+        <div class="case">
+          <strong>AI GOVERNANCE • ENTERPRISE</strong>
+          <h3>Policy-Guarded LLM Ops</h3>
+          <p>Designed a retrieval-augmented LLM platform with policy layers, human-in-the-loop validation, and spend
+            telemetry. Reduced manual review by 62% and enabled auditable decision trails.</p>
+        </div>
+        <div class="case">
+          <strong>DEFI • SECURITY & SCALE</strong>
+          <h3>Capital-Efficient Liquidity Engine</h3>
+          <p>Architected smart contracts with formal verification targets, circuit breakers, and MEV-aware execution
+            paths. Improved capital utilization while maintaining strict risk bounds.</p>
+        </div>
+        <div class="case">
+          <strong>TRADING • MULTI-VENUE</strong>
+          <h3>Latency-Conscious Execution</h3>
+          <p>Built a cross-exchange arbitrage stack with failover routing, kill switches, and live risk limits. Achieved
+            consistent sub-25ms decision loops with deterministic logging.</p>
+        </div>
+        <div class="case">
+          <strong>DATA • AUTOMATION</strong>
+          <h3>Signal Pipeline Modernization</h3>
+          <p>Modernized market data ingestion with streaming transforms, feature stores, and drift detection. Increased
+            signal freshness while cutting compute costs via adaptive batching.</p>
+        </div>
+      </div>
+    </section>
+    <section id="why">
+      <div class="section-header">
+        <h2>Why Clients Choose Me</h2>
+        <p>Direct accountability, architectural depth, and a security-first mindset. I translate complex requirements
+          into reliable, performant systems.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Single Accountable Owner</h3>
+          <p>One lead from architecture to deployment—no handoffs, no dilution of responsibility.</p>
+        </div>
+        <div class="card">
+          <h3>Architecture-Led Delivery</h3>
+          <p>Design-first approach with explicit threat models, data contracts, and SLOs before code is written.</p>
+        </div>
+        <div class="card">
+          <h3>Security, Performance, Scale</h3>
+          <p>Secure defaults, latency-aware patterns, and scalability baked into every layer—API, data, and infra.</p>
+        </div>
+        <div class="card">
+          <h3>Strategic Partnership</h3>
+          <p>Advisory-level collaboration with founders, CTOs, CIOs, and PMs to align technology with capital
+            efficiency.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <p>A selection of builds across AI automation, decentralized systems, and trading infrastructure. Each project
+          reflects production constraints: performance, security, and operability.</p>
+      </div>
+      <div class="projects-layout">
+        <div class="project-feature">
+          <div class="project-visual esper-mini" aria-hidden="true">
+            <div class="esper-mini-left">
+              <div class="esper-mini-lava"></div>
+              <div class="esper-mini-sphere"></div>
+            </div>
+            <div class="esper-mini-right">
+              <div id="esper-dynamic-text" class="esper-mini-title" aria-hidden="true"></div>
+              <div class="esper-mini-wave" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <h3>LLM Workflow Automation Suite</h3>
+          <p>End-to-end assistant for research, document processing, and reporting with retrieval, policy checks, and
+            measurable cost controls. Built to be auditable, fast, and safe-by-default.</p>
+          <ul class="list">
+            <li>RAG with source-grounding + citations</li>
+            <li>Guardrails + approval workflow</li>
+            <li>Usage, quality, and spend telemetry</li>
+          </ul>
+          <div class="project-meta">
+            <div class="project-tags" aria-label="Project tags">
+              <span class="tag">LLM</span>
+              <span class="tag">RAG</span>
+              <span class="tag">Governance</span>
+            </div>
+            <div class="project-actions" aria-label="Project links">
+              <a class="btn" href="#contact">Request Demo</a>
+              <a class="btn primary" href="#contact">Build Something Similar</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-list" aria-label="More projects">
+          <div class="project-mini">
+            <strong>BLOCKCHAIN • OBSERVABILITY</strong>
+            <h4>On-chain Monitoring & Alerting</h4>
+            <p>Event indexing, invariant checks, anomaly detection, and runbook-driven response flows.</p>
+            <a href="#contact">Discuss this build</a>
+          </div>
+          <div class="project-mini">
+            <strong>TRADING • EXECUTION</strong>
+            <h4>Quant Execution Engine</h4>
+            <p>Risk-managed routing, deterministic logs, kill switches, and backtest-to-live pipelines.</p>
+            <a href="#contact">Discuss this build</a>
+          </div>
+          <div class="project-mini">
+            <strong>DATA • PIPELINES</strong>
+            <h4>Real-time Signal Infrastructure</h4>
+            <p>Streaming transforms, feature stores, and drift monitoring for production signal quality.</p>
+            <a href="#contact">Discuss this build</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-header">
+        <h2>Working Process</h2>
+        <p>Transparent, measurable stages—each with explicit deliverables, acceptance criteria, and operational
+          safeguards.</p>
+      </div>
+      <div class="process">
+        <div class="step">
+          <span>01</span>
+          <h3>Discovery & Strategy</h3>
+          <p>Clarify objectives, constraints, compliance needs, and success metrics. Produce a concise architecture
+            brief.</p>
+        </div>
+        <div class="step">
+          <span>02</span>
+          <h3>System Architecture</h3>
+          <p>Design data flows, threat models, and SLOs. Select stack components mapped to performance and governance.
+          </p>
+        </div>
+        <div class="step">
+          <span>03</span>
+          <h3>Development & Validation</h3>
+          <p>Implement services, contracts, and pipelines with automated tests, simulation, and observability baked in.
+          </p>
+        </div>
+        <div class="step">
+          <span>04</span>
+          <h3>Deployment & Optimization</h3>
+          <p>Harden environments, roll out gradually, monitor, and tune for latency, reliability, and cost.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <div class="section-header">
+        <h2>Certificates</h2>
+        <p>Credentials and structured learning that back up my delivery across AI systems, decentralized infrastructure,
+          and execution-grade engineering.</p>
+      </div>
+      <div class="cert-strip-wrapper" aria-label="Certificates highlight strip">
+        <div class="cert-strip">
+          <div class="cert-pill">
+            <span class="tag">AI</span>
+            <h3>Deep Learning Specialization</h3>
+            <p>Coursera / DeepLearning.AI</p>
+          </div>
+          <div class="cert-pill">
+            <span class="tag">Security</span>
+            <h3>Blockchain Security & Smart Contract Auditing</h3>
+            <p>Professional Training</p>
+          </div>
+          <div class="cert-pill">
+            <span class="tag">Trading</span>
+            <h3>Algorithmic Trading & Quant Research</h3>
+            <p>Quant Program</p>
+          </div>
+          <div class="cert-pill">
+            <span class="tag">MLOps</span>
+            <h3>MLOps Foundations</h3>
+            <p>Professional Certificate</p>
+          </div>
+          <div class="cert-pill">
+            <span class="tag">Cloud</span>
+            <h3>Cloud Architecture Fundamentals</h3>
+            <p>Professional Certificate</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="cert-details">
+        <summary>
+          View all certificates
+          <span>25+ credentials</span>
+        </summary>
+        <div class="cert-expanded">
+          <div class="cert-list" aria-label="All certificates list">
+            <div class="cert-item">
+              <div>
+                <strong>Deep Learning Specialization</strong>
+                <small>Coursera / DeepLearning.AI</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Blockchain Security & Smart Contract Auditing</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Algorithmic Trading & Quant Research</strong>
+                <small>Quant Program</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Machine Learning Engineering for Production (MLOps)</strong>
+                <small>Coursera / DeepLearning.AI</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Natural Language Processing Specialization</strong>
+                <small>Coursera / DeepLearning.AI</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Generative AI with Large Language Models</strong>
+                <small>Professional Certificate</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Prompt Engineering & LLM Safety</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Data Engineering Foundations</strong>
+                <small>Professional Certificate</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Advanced SQL & Query Optimization</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Distributed Systems & Reliability</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>System Design (Scalable Web Services)</strong>
+                <small>Professional Certificate</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Cloud Architecture Fundamentals</strong>
+                <small>Professional Certificate</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Docker & Containers</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Kubernetes Administration</strong>
+                <small>Professional Certificate</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Infrastructure as Code (Terraform)</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>DevOps CI/CD Pipelines</strong>
+                <small>Professional Certificate</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Application Security Fundamentals</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Web3 Fundamentals</strong>
+                <small>Professional Certificate</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Ethereum & Solidity Development</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>DeFi Protocol Design</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Smart Contract Testing (Foundry/Hardhat)</strong>
+                <small>Professional Training</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Risk Management for Trading Systems</strong>
+                <small>Quant Program</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Market Microstructure</strong>
+                <small>Quant Program</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Time Series Forecasting</strong>
+                <small>Professional Certificate</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+            <div class="cert-item">
+              <div>
+                <strong>Statistics for Data Science</strong>
+                <small>Professional Certificate</small>
+              </div>
+              <a class="btn" href="#contact">Credential</a>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="stack">
+      <div class="section-header">
+        <h2>Technology Stack</h2>
+        <p>Selected, proven tools chosen for security, performance, and operability—no unnecessary complexity.</p>
+      </div>
+      <div class="stack-wrapper">
+        <div class="stack">
+          <div class="stack-pill" aria-label="Python" title="Python">
+            <img src="https://api.iconify.design/simple-icons:python.svg?color=%230a0c10" alt="Python" loading="lazy">
+            <span class="stack-text">Python</span>
+          </div>
+          <div class="stack-pill" aria-label="Django" title="Django">
+            <img src="https://api.iconify.design/simple-icons:django.svg?color=%230a0c10" alt="Django" loading="lazy">
+            <span class="stack-text">Django</span>
+          </div>
+          <div class="stack-pill" aria-label="Django REST Framework" title="Django REST Framework">
+            <img src="https://api.iconify.design/simple-icons:djangorestframework.svg?color=%230a0c10" alt="Django REST Framework" loading="lazy">
+            <span class="stack-text">Django REST Framework</span>
+          </div>
+          <div class="stack-pill" aria-label="FastAPI" title="FastAPI">
+            <img src="https://api.iconify.design/simple-icons:fastapi.svg?color=%230a0c10" alt="FastAPI" loading="lazy">
+            <span class="stack-text">FastAPI</span>
+          </div>
+          <div class="stack-pill" aria-label="Flask" title="Flask">
+            <img src="https://api.iconify.design/simple-icons:flask.svg?color=%230a0c10" alt="Flask" loading="lazy">
+            <span class="stack-text">Flask</span>
+          </div>
+          <div class="stack-pill" aria-label="PostgreSQL" title="PostgreSQL">
+            <img src="https://api.iconify.design/simple-icons:postgresql.svg?color=%230a0c10" alt="PostgreSQL" loading="lazy">
+            <span class="stack-text">PostgreSQL</span>
+          </div>
+          <div class="stack-pill" aria-label="MySQL" title="MySQL">
+            <img src="https://api.iconify.design/simple-icons:mysql.svg?color=%230a0c10" alt="MySQL" loading="lazy">
+            <span class="stack-text">MySQL</span>
+          </div>
+          <div class="stack-pill" aria-label="Redis" title="Redis">
+            <img src="https://api.iconify.design/simple-icons:redis.svg?color=%230a0c10" alt="Redis" loading="lazy">
+            <span class="stack-text">Redis</span>
+          </div>
+          <div class="stack-pill" aria-label="Docker" title="Docker">
+            <img src="https://api.iconify.design/simple-icons:docker.svg?color=%230a0c10" alt="Docker" loading="lazy">
+            <span class="stack-text">Docker</span>
+          </div>
+          <div class="stack-pill" aria-label="Nginx" title="Nginx">
+            <img src="https://api.iconify.design/simple-icons:nginx.svg?color=%230a0c10" alt="Nginx" loading="lazy">
+            <span class="stack-text">Nginx</span>
+          </div>
+          <div class="stack-pill" aria-label="AWS" title="AWS">
+            <img src="https://api.iconify.design/simple-icons:amazonaws.svg?color=%230a0c10" alt="AWS" loading="lazy">
+            <span class="stack-text">AWS (EC2, S3, RDS)</span>
+          </div>
+          <div class="stack-pill" aria-label="Git" title="Git">
+            <img src="https://api.iconify.design/simple-icons:git.svg?color=%230a0c10" alt="Git" loading="lazy">
+            <span class="stack-text">Git</span>
+          </div>
+          <div class="stack-pill" aria-label="TensorFlow" title="TensorFlow">
+            <img src="https://api.iconify.design/simple-icons:tensorflow.svg?color=%230a0c10" alt="TensorFlow" loading="lazy">
+            <span class="stack-text">TensorFlow</span>
+          </div>
+          <div class="stack-pill" aria-label="PyTorch" title="PyTorch">
+            <img src="https://api.iconify.design/simple-icons:pytorch.svg?color=%230a0c10" alt="PyTorch" loading="lazy">
+            <span class="stack-text">PyTorch</span>
+          </div>
+          <div class="stack-pill" aria-label="Scikit-learn" title="Scikit-learn">
+            <img src="https://api.iconify.design/simple-icons:scikitlearn.svg?color=%230a0c10" alt="Scikit-learn" loading="lazy">
+            <span class="stack-text">Scikit-learn</span>
+          </div>
+          <div class="stack-pill" aria-label="OpenAI" title="OpenAI">
+            <img src="https://api.iconify.design/simple-icons:openai.svg?color=%230a0c10" alt="OpenAI" loading="lazy">
+            <span class="stack-text">OpenAI APIs</span>
+          </div>
+          <div class="stack-pill" aria-label="LangChain" title="LangChain">
+            <img src="https://api.iconify.design/simple-icons:langchain.svg?color=%230a0c10" alt="LangChain" loading="lazy">
+            <span class="stack-text">LangChain</span>
+          </div>
+          <div class="stack-pill" aria-label="Hugging Face" title="Hugging Face">
+            <img src="https://api.iconify.design/simple-icons:huggingface.svg?color=%230a0c10" alt="Hugging Face" loading="lazy">
+            <span class="stack-text">Hugging Face</span>
+          </div>
+          <div class="stack-pill" aria-label="Solidity" title="Solidity">
+            <img src="https://api.iconify.design/simple-icons:solidity.svg?color=%230a0c10" alt="Solidity" loading="lazy">
+            <span class="stack-text">Solidity</span>
+          </div>
+          <div class="stack-pill" aria-label="Ethereum" title="Ethereum">
+            <img src="https://api.iconify.design/simple-icons:ethereum.svg?color=%230a0c10" alt="Ethereum" loading="lazy">
+            <span class="stack-text">Ethereum</span>
+          </div>
+          <div class="stack-pill" aria-label="Web3.js" title="Web3.js">
+            <img src="https://api.iconify.design/simple-icons:web3dotjs.svg?color=%230a0c10" alt="Web3.js" loading="lazy">
+            <span class="stack-text">Web3.js</span>
+          </div>
+          <div class="stack-pill" aria-label="Ethers.js" title="Ethers.js">
+            <img src="https://api.iconify.design/simple-icons:ethers.svg?color=%230a0c10" alt="Ethers.js" loading="lazy">
+            <span class="stack-text">Ethers.js</span>
+          </div>
+          <div class="stack-pill" aria-label="MetaMask" title="MetaMask">
+            <img src="https://api.iconify.design/simple-icons:metamask.svg?color=%230a0c10" alt="MetaMask" loading="lazy">
+            <span class="stack-text">MetaMask</span>
+          </div>
+          <!-- Duplicate for seamless loop -->
+          <div class="stack-pill" aria-label="Python" title="Python">
+            <img src="https://api.iconify.design/simple-icons:python.svg?color=%230a0c10" alt="Python" loading="lazy">
+            <span class="stack-text">Python</span>
+          </div>
+          <div class="stack-pill" aria-label="Django" title="Django">
+            <img src="https://api.iconify.design/simple-icons:django.svg?color=%230a0c10" alt="Django" loading="lazy">
+            <span class="stack-text">Django</span>
+          </div>
+          <div class="stack-pill" aria-label="Django REST Framework" title="Django REST Framework">
+            <img src="https://api.iconify.design/simple-icons:djangorestframework.svg?color=%230a0c10" alt="Django REST Framework" loading="lazy">
+            <span class="stack-text">Django REST Framework</span>
+          </div>
+          <div class="stack-pill" aria-label="FastAPI" title="FastAPI">
+            <img src="https://api.iconify.design/simple-icons:fastapi.svg?color=%230a0c10" alt="FastAPI" loading="lazy">
+            <span class="stack-text">FastAPI</span>
+          </div>
+          <div class="stack-pill" aria-label="Flask" title="Flask">
+            <img src="https://api.iconify.design/simple-icons:flask.svg?color=%230a0c10" alt="Flask" loading="lazy">
+            <span class="stack-text">Flask</span>
+          </div>
+          <div class="stack-pill" aria-label="PostgreSQL" title="PostgreSQL">
+            <img src="https://api.iconify.design/simple-icons:postgresql.svg?color=%230a0c10" alt="PostgreSQL" loading="lazy">
+            <span class="stack-text">PostgreSQL</span>
+          </div>
+          <div class="stack-pill" aria-label="MySQL" title="MySQL">
+            <img src="https://api.iconify.design/simple-icons:mysql.svg?color=%230a0c10" alt="MySQL" loading="lazy">
+            <span class="stack-text">MySQL</span>
+          </div>
+          <div class="stack-pill" aria-label="Redis" title="Redis">
+            <img src="https://api.iconify.design/simple-icons:redis.svg?color=%230a0c10" alt="Redis" loading="lazy">
+            <span class="stack-text">Redis</span>
+          </div>
+          <div class="stack-pill" aria-label="Docker" title="Docker">
+            <img src="https://api.iconify.design/simple-icons:docker.svg?color=%230a0c10" alt="Docker" loading="lazy">
+            <span class="stack-text">Docker</span>
+          </div>
+          <div class="stack-pill" aria-label="Nginx" title="Nginx">
+            <img src="https://api.iconify.design/simple-icons:nginx.svg?color=%230a0c10" alt="Nginx" loading="lazy">
+            <span class="stack-text">Nginx</span>
+          </div>
+          <div class="stack-pill" aria-label="AWS" title="AWS">
+            <img src="https://api.iconify.design/simple-icons:amazonaws.svg?color=%230a0c10" alt="AWS" loading="lazy">
+            <span class="stack-text">AWS (EC2, S3, RDS)</span>
+          </div>
+          <div class="stack-pill" aria-label="Git" title="Git">
+            <img src="https://api.iconify.design/simple-icons:git.svg?color=%230a0c10" alt="Git" loading="lazy">
+            <span class="stack-text">Git</span>
+          </div>
+          <div class="stack-pill" aria-label="TensorFlow" title="TensorFlow">
+            <img src="https://api.iconify.design/simple-icons:tensorflow.svg?color=%230a0c10" alt="TensorFlow" loading="lazy">
+            <span class="stack-text">TensorFlow</span>
+          </div>
+          <div class="stack-pill" aria-label="PyTorch" title="PyTorch">
+            <img src="https://api.iconify.design/simple-icons:pytorch.svg?color=%230a0c10" alt="PyTorch" loading="lazy">
+            <span class="stack-text">PyTorch</span>
+          </div>
+          <div class="stack-pill" aria-label="Scikit-learn" title="Scikit-learn">
+            <img src="https://api.iconify.design/simple-icons:scikitlearn.svg?color=%230a0c10" alt="Scikit-learn" loading="lazy">
+            <span class="stack-text">Scikit-learn</span>
+          </div>
+          <div class="stack-pill" aria-label="OpenAI" title="OpenAI">
+            <img src="https://api.iconify.design/simple-icons:openai.svg?color=%230a0c10" alt="OpenAI" loading="lazy">
+            <span class="stack-text">OpenAI APIs</span>
+          </div>
+          <div class="stack-pill" aria-label="LangChain" title="LangChain">
+            <img src="https://api.iconify.design/simple-icons:langchain.svg?color=%230a0c10" alt="LangChain" loading="lazy">
+            <span class="stack-text">LangChain</span>
+          </div>
+          <div class="stack-pill" aria-label="Hugging Face" title="Hugging Face">
+            <img src="https://api.iconify.design/simple-icons:huggingface.svg?color=%230a0c10" alt="Hugging Face" loading="lazy">
+            <span class="stack-text">Hugging Face</span>
+          </div>
+          <div class="stack-pill" aria-label="Solidity" title="Solidity">
+            <img src="https://api.iconify.design/simple-icons:solidity.svg?color=%230a0c10" alt="Solidity" loading="lazy">
+            <span class="stack-text">Solidity</span>
+          </div>
+          <div class="stack-pill" aria-label="Ethereum" title="Ethereum">
+            <img src="https://api.iconify.design/simple-icons:ethereum.svg?color=%230a0c10" alt="Ethereum" loading="lazy">
+            <span class="stack-text">Ethereum</span>
+          </div>
+          <div class="stack-pill" aria-label="Web3.js" title="Web3.js">
+            <img src="https://api.iconify.design/simple-icons:web3dotjs.svg?color=%230a0c10" alt="Web3.js" loading="lazy">
+            <span class="stack-text">Web3.js</span>
+          </div>
+          <div class="stack-pill" aria-label="Ethers.js" title="Ethers.js">
+            <img src="https://api.iconify.design/simple-icons:ethers.svg?color=%230a0c10" alt="Ethers.js" loading="lazy">
+            <span class="stack-text">Ethers.js</span>
+          </div>
+          <div class="stack-pill" aria-label="MetaMask" title="MetaMask">
+            <img src="https://api.iconify.design/simple-icons:metamask.svg?color=%230a0c10" alt="MetaMask" loading="lazy">
+            <span class="stack-text">MetaMask</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div class="contact-header">
+          <h2>Ready for decisive collaboration</h2>
+          <p>For founders, CTOs, CIOs, and fund managers who need an accountable architect to design and deliver
+            intelligent systems with security, performance, and clarity.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-meta">
+            <h3>Selective engagements</h3>
+            <p>Every build is bespoke and operated with disciplined governance. Expect direct access, transparent
+              milestones, and architecture-first execution.</p>
+            <ul class="list">
+              <li>AI systems with guardrails, governance, and cost discipline</li>
+              <li>On-chain infrastructure with security and observability baked in</li>
+              <li>Algorithmic trading stacks with latency, risk, and auditability controls</li>
+            </ul>
+          </div>
+          <form class="contact-form">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@company.com" required>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Project context, objectives, timelines"
+                required></textarea>
+            </div>
+            <div class="contact-actions">
+              <button class="cta" type="submit">Start a Conversation</button>
+            </div>
+            <div class="contact-note">No spam. Responses typically within one business day.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-title">Akil — Applied Intelligence Architect</div>
+          <div class="footer-subtitle">Built for decisive leaders. Security, performance, and operability in every
+            layer.</div>
+        </div>
+
+        <div class="footer-right">
+          <div class="social" aria-label="Social links">
+            <a href="https://github.com/akilthangavel1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+              title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.02c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.866-.013-1.699-2.782.605-3.369-1.343-3.369-1.343-.454-1.156-1.11-1.465-1.11-1.465-.908-.62.069-.608.069-.608 1.004.071 1.532 1.033 1.532 1.033.892 1.53 2.341 1.088 2.91.832.091-.647.35-1.089.636-1.34-2.22-.253-4.555-1.113-4.555-4.953 0-1.094.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.027A9.564 9.564 0 0 1 12 6.844a9.57 9.57 0 0 1 2.504.337c1.909-1.298 2.748-1.027 2.748-1.027.545 1.378.202 2.397.1 2.65.64.7 1.028 1.594 1.028 2.688 0 3.85-2.338 4.697-4.566 4.945.359.31.678.92.678 1.854 0 1.337-.012 2.415-.012 2.743 0 .268.18.58.688.481A10.02 10.02 0 0 0 22 12.02C22 6.484 17.523 2 12 2z" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+              title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20.447 20.452H17.21v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.939v5.667H9.084V9h3.112v1.561h.044c.434-.82 1.494-1.685 3.073-1.685 3.287 0 3.894 2.164 3.894 4.977v6.599zM5.337 7.433A1.814 1.814 0 1 1 5.34 3.806a1.814 1.814 0 0 1-.003 3.627zM6.956 20.452H3.72V9h3.236v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.727v20.545C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.273V1.727C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/akil_thangavel" target="_blank" rel="noopener noreferrer"
+              aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm9 2h-9A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9A3.5 3.5 0 0 0 20 16.5v-9A3.5 3.5 0 0 0 16.5 4zm-4.5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.6 6.3a1 1 0 1 1-1 1 1 1 0 0 1 1-1z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/919488223505" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+              title="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20.52 3.48A11.86 11.86 0 0 0 12.02 0C5.4 0 .02 5.38.02 12c0 2.1.55 4.16 1.6 5.98L0 24l6.2-1.6A11.92 11.92 0 0 0 12.02 24C18.64 24 24 18.62 24 12c0-3.2-1.25-6.2-3.48-8.52zM12.02 22a9.9 9.9 0 0 1-5.05-1.4l-.36-.22-3.68.95.98-3.58-.24-.37A9.86 9.86 0 0 1 2.02 12c0-5.52 4.49-10 10-10 2.67 0 5.18 1.04 7.07 2.93A9.93 9.93 0 0 1 22.02 12c0 5.52-4.49 10-10 10zm5.67-7.44c-.31-.16-1.84-.91-2.13-1.01-.29-.11-.5-.16-.71.16-.21.31-.82 1.01-1.01 1.22-.19.21-.37.23-.68.08-.31-.16-1.3-.48-2.47-1.53-.91-.81-1.52-1.81-1.7-2.12-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.19.21-.32.31-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.71-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.31-1.1 1.07-1.1 2.62 0 1.54 1.13 3.03 1.29 3.24.16.21 2.22 3.39 5.38 4.76.75.32 1.33.51 1.78.66.75.24 1.44.21 1.98.13.6-.09 1.84-.75 2.1-1.47.26-.72.26-1.34.18-1.47-.08-.13-.29-.21-.6-.37z" />
+              </svg>
+            </a>
+            <a href="mailto:akilthangavel@gmail.com" aria-label="Email" title="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Akil. All rights reserved.</span>
+        <a href="#hero">Back to top</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    // Subtle scroll state for navbar
+    const navShell = document.querySelector('.nav-shell');
+    if (navShell) {
+      let lastScroll = 0;
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll > 20) {
+          navShell.classList.add('scrolled');
+        } else {
+          navShell.classList.remove('scrolled');
+        }
+        lastScroll = currentScroll;
+      }, { passive: true });
+    }
+
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    const headerEl = document.querySelector('header.nav-shell');
+    const navAnchorLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const setActiveNav = (hash) => {
+      if (!hash || hash === '#') return;
+      navAnchorLinks.forEach(link => link.classList.remove('active'));
+      const match = navAnchorLinks.find(link => link.getAttribute('href') === hash);
+      if (match) match.classList.add('active');
+    };
+
+    const scrollToSection = (hash) => {
+      if (!hash || hash === '#') return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 0;
+      const top = window.scrollY + target.getBoundingClientRect().top - headerHeight - 16;
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    };
+
+    navAnchorLinks.forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        e.preventDefault();
+        history.pushState(null, '', href);
+        setActiveNav(href);
+        scrollToSection(href);
+      });
+    });
+
+    if (location.hash) {
+      setTimeout(() => scrollToSection(location.hash), 0);
+    }
+
+    setActiveNav(location.hash || '#hero');
+    window.addEventListener('popstate', () => {
+      setActiveNav(location.hash || '#hero');
+    });
+
+    // Stack logo fallback handler
+    document.querySelectorAll('.stack-pill img').forEach(img => {
+      img.addEventListener('error', function () {
+        this.style.display = 'none';
+        this.parentElement.classList.add('fallback');
+      });
+      // Handle already-failed images (cached failures)
+      if (img.complete && img.naturalWidth === 0) {
+        img.style.display = 'none';
+        img.parentElement.classList.add('fallback');
+      }
+    });
+
+    const esperTextEl = document.getElementById('esper-dynamic-text');
+    if (esperTextEl) {
+      const phrases = [
+        "Do you need a policy-guarded LLM workflow with audit trails?",
+        "Should we add source-grounded RAG with citations and controls?",
+        "Where should guardrails sit: prompts, tools, or approvals?",
+        "Do you need usage, quality, and spend telemetry from day one?",
+        "What latency target do you need: sub-25ms decision loops?",
+        "Should we design SLOs and a threat model before build-out?",
+        "Do you need kill switches, circuit breakers, and runbooks?",
+        "Are you monitoring on-chain risk with invariants and alerts?",
+        "Do you need real-time signals with drift detection in prod?"
+      ];
+
+      let lastIndex = -1;
+      const setRandomPhrase = () => {
+        let newIndex;
+        do {
+          newIndex = Math.floor(Math.random() * phrases.length);
+        } while (newIndex === lastIndex);
+        lastIndex = newIndex;
+        esperTextEl.textContent = phrases[newIndex];
+      };
+
+      const fadeMs = 260;
+      const holdMs = 2800;
+      let timerId = null;
+
+      const stopRotation = () => {
+        if (timerId) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+      };
+
+      const scheduleNext = () => {
+        stopRotation();
+        timerId = setTimeout(() => {
+          esperTextEl.style.opacity = '0';
+          timerId = setTimeout(() => {
+            setRandomPhrase();
+            esperTextEl.style.opacity = '1';
+            scheduleNext();
+          }, fadeMs);
+        }, holdMs);
+      };
+
+      setRandomPhrase();
+      scheduleNext();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopRotation();
+          return;
+        }
+        esperTextEl.style.opacity = '1';
+        scheduleNext();
+      });
+    }
+
+    const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+    if (prefersReduce) {
+      revealEls.forEach(el => el.classList.add('in-view'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => io.observe(el));
+    }
+  </script>
+</body>
+
+</html>

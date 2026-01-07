@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akil | Applied Intelligence Architect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --accent: #2563eb;
+            --grid: #f8fafc;
+            --line: #e2e8f0;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- THE ARCHITECTURAL TERMINAL --- */
+        .hero-new {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: radial-gradient(circle at 10% 50%, rgba(37, 99, 235, 0.04) 0%, transparent 40%);
+        }
+
+        #meshCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        /* --- DECORATIVE HUD ELEMENTS --- */
+        .hud-top-right {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .hud-bracket {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--line);
+            z-index: 1;
+        }
+        .top-left { top: 20px; left: 20px; border-right: 0; border-bottom: 0; }
+        .bottom-right { bottom: 20px; right: 20px; border-left: 0; border-top: 0; }
+
+        .hero-layout {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* --- CONTENT COLUMN --- */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 6vw, 76px);
+            line-height: 1.05;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent) 0%, #1e3a8a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 21px;
+            color: var(--muted);
+            max-width: 580px;
+            line-height: 1.6;
+            margin-bottom: 44px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 18px 36px;
+            border-radius: 4px; /* More architectural than round */
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: #fff;
+            border: 1px solid var(--text);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--line);
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            border-color: var(--text);
+            transform: translateY(-4px);
+        }
+
+        /* --- THE SPEC SIDEBAR (THE "VITAL SIGNS") --- */
+        .spec-sidebar {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--line);
+            padding: 40px;
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .spec-sidebar:hover {
+            transform: scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+
+        .spec-item {
+            margin-bottom: 32px;
+        }
+
+        .spec-item:last-child { margin-bottom: 0; }
+
+        .spec-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .spec-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 4px 10px;
+            background: #fff;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            border-radius: 4px;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-layout { grid-template-columns: 1fr; text-align: center; }
+            .hero-actions { justify-content: center; }
+            .hero-subtitle { margin: 0 auto 40px; }
+            .spec-sidebar { max-width: 500px; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-new" id="hero">
+        <div class="hud-bracket top-left"></div>
+        <div class="hud-bracket bottom-right"></div>
+        
+        <div class="hud-top-right">
+            STATUS: NOMINAL // CORE.LINK: ACTIVE<br>
+            <span id="sysClock">00:00:00 UTC</span>
+        </div>
+
+        <canvas id="meshCanvas"></canvas>
+
+        <div class="hero-layout">
+            <div class="hero-info">
+                <div class="status-pill">
+                    <div class="status-dot"></div>
+                    SYSTEM READY // Q1 2026 ENGAGEMENT
+                </div>
+                
+                <h1 class="hero-title">
+                    Architecting the <br>
+                    <span class="text-gradient">Intelligence Layer.</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Independent Senior Architect specializing in high-stakes AI automation, decentralized protocols, and algorithmic trading infrastructure.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#contact">Initiate Engagement</a>
+                    <a class="btn btn-secondary" href="#projects">Review Systems</a>
+                </div>
+            </div>
+
+            <div class="spec-sidebar">
+                <div class="spec-item">
+                    <span class="spec-label">Architecture Focus</span>
+                    <span class="spec-value">Deterministic AI // Distributed Ledger</span>
+                    <div class="tag-row">
+                        <span class="chip">LLM_ORCHESTRATION</span>
+                        <span class="chip">DEFI_V3</span>
+                        <span class="chip">HFT_ENGINES</span>
+                    </div>
+                </div>
+                
+                <div class="spec-item">
+                    <span class="spec-label">Core Tech Stack</span>
+                    <span class="spec-value">Python / Solidity / C++ / AWS</span>
+                </div>
+
+                <div class="spec-item">
+                    <span class="spec-label">Delivery Standards</span>
+                    <span class="spec-value">Formal Verification & SLO-Driven Design</span>
+                </div>
+
+                <div class="spec-item">
+                    <span class="spec-label">Current Latency Goal</span>
+                    <span class="spec-value">&lt; 25ms Execution Paths</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // System Clock logic
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('sysClock').innerText = now.toISOString().slice(11, 19) + ' UTC';
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        const canvas = document.getElementById('meshCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let particles = [];
+        const particleCount = 45;
+        const gridSize = 70;
+        let mouse = { x: -1000, y: -1000 };
+
+        window.addEventListener('mousemove', e => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() { this.init(); }
+
+            init() {
+                this.x = Math.floor(Math.random() * (width / gridSize)) * gridSize;
+                this.y = Math.floor(Math.random() * (height / gridSize)) * gridSize;
+                this.speed = 1.0;
+                this.direction = Math.floor(Math.random() * 4);
+                this.history = [];
+                this.maxHistory = 10;
+                this.dist = 0;
+                this.limit = gridSize * (Math.floor(Math.random() * 3) + 1);
+            }
+
+            update() {
+                this.history.push({x: this.x, y: this.y});
+                if(this.history.length > this.maxHistory) this.history.shift();
+
+                // Mouse drift
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let mDist = Math.sqrt(dx*dx + dy*dy);
+                if(mDist < 180) {
+                    this.x += dx * 0.015;
+                    this.y += dy * 0.015;
+                }
+
+                switch(this.direction) {
+                    case 0: this.y -= this.speed; break;
+                    case 1: this.x += this.speed; break;
+                    case 2: this.y += this.speed; break;
+                    case 3: this.x -= this.speed; break;
+                }
+
+                this.dist += this.speed;
+                if (this.dist >= this.limit || this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
+                    this.init();
+                }
+            }
+
+            draw() {
+                if (this.history.length < 2) return;
+                ctx.beginPath();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = `rgba(37, 99, 235, 0.15)`;
+                ctx.moveTo(this.history[0].x, this.history[0].y);
+                for(let i=1; i<this.history.length; i++) ctx.lineTo(this.history[i].x, this.history[i].y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#2563eb';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function drawGrid() {
+            ctx.beginPath();
+            ctx.strokeStyle = '#f1f5f9';
+            ctx.lineWidth = 1;
+            for (let x=0; x<=width; x+=gridSize) { 
+                ctx.moveTo(x, 0); ctx.lineTo(x, height); 
+            }
+            for (let y=0; y<=height; y+=gridSize) { 
+                ctx.moveTo(0, y); ctx.lineTo(width, y); 
+            }
+            ctx.stroke();
+        }
+
+        for(let i=0; i<particleCount; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            drawGrid();
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
